@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 647.92 669.364">
+  <defs>
+    <style>
+      .cls-1{fill:none;stroke:url(#linear-gradient-1);stroke-width:16.74}
+      .cls-2{fill:url(#linear-gradient-2);fill-rule:evenodd}
+      .cls-3{fill:url(#linear-gradient-3);fill-rule:evenodd}
+    </style>
+    <linearGradient id="linear-gradient-1" x1="8.37" y1="8.37" x2="597.469" y2="641.417" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b90006"/>
+      <stop offset="0.55" stop-color="#c00006"/>
+      <stop offset="1" stop-color="#ac0008"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="76.76" y1="159.192" x2="360.523" y2="409.63" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b90006"/>
+      <stop offset="0.55" stop-color="#c00006"/>
+      <stop offset="1" stop-color="#ac0008"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="253.76" y1="159.192" x2="535.948" y2="491.587" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b90006"/>
+      <stop offset="0.55" stop-color="#c00006"/>
+      <stop offset="1" stop-color="#ac0008"/>
+    </linearGradient>
+  </defs>
+  <title>Asset 1</title>
+  <g id="_02___Circular_outline" data-name="02 • Circular outline">
+    <ellipse id="editable-circle" cx="323.96" cy="334.682" rx="315.59" ry="326.312" class="cls-1"/>
+  </g>
+  <g id="_03___AA_monogram__2_distinct_vector_shapes_" data-name="03 • AA monogram (2 distinct vector shapes)">
+    <polygon id="Monogram_left_A___interlocking_ribbon" data-name="Monogram left A / interlocking ribbon" points="246.76,159.192 244.76,159.192 148.76,342.192 193.76,342.192 241.76,250.192 291.76,343.192 287.76,350.192 143.76,350.192 76.76,475.192 126.76,475.192 165.76,397.192 173.76,384.192 231.76,384.192 231.554,386.114 231.369,387.278 231.003,389.133 230.76,390.192 230.348,392.406 218.676,392.406 246.456,475.192 255.767,456.179 327.76,314.192" class="cls-2"/>
+    <polygon id="Monogram_right_A___shared_crossbar" data-name="Monogram right A / shared crossbar" points="588.76,350.192 366.76,349.192 417.76,251.192 421.951,258.668 462.76,342.192 509.76,342.192 417.76,159.192 415.76,159.192 366.76,256.192 271.76,437.192 253.76,475.192 300.76,475.192 348.76,384.192 480.76,384.192 525.76,475.192 577.76,475.192 532.76,385.192 570.76,384.192" class="cls-3"/>
+  </g>
+</svg>
