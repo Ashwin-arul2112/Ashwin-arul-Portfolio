@@ -19,6 +19,10 @@ export default function WorkIndex() {
             </button>
           ))}
         </div>
+        <p className="area-note" aria-live="polite">
+          {AREAS[selected].text}
+          <span>{AREAS[selected].projects.length} projects</span>
+        </p>
         <Contour profile={selected} />
       </div>
       <div className="jobs">
@@ -29,19 +33,26 @@ export default function WorkIndex() {
                 <summary>
                   <span>
                     {p.name}
+                    {p.status && (
+                      <em className="status" data-live={/live|use|play/i.test(p.status) || undefined}>
+                        {p.status}
+                      </em>
+                    )}
                     <small>{p.plain}</small>
                   </span>
                   <Plus />
                 </summary>
                 <p>{p.text}</p>
-                <ul>
-                  {p.did?.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ul>
+                {p.did && (
+                  <ul>
+                    {p.did.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                )}
                 <b>{p.tech.join(" · ")}</b>
                 {p.link && (
-                  <a className="btn" href={p.link[0]}>
+                  <a className="btn" href={p.link[0]} target="_blank" rel="noreferrer">
                     {p.link[1]} <ArrowUpRight />
                   </a>
                 )}

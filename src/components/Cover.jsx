@@ -110,7 +110,7 @@ export default function Cover() {
       <div className="vista">
         <div className="mountain">
           <div className="surface">
-            <Image src="/summit.webp" alt="" fill preload unoptimized />
+            <Image src="/summit.webp" alt="" fill preload fetchPriority="high" unoptimized />
             <Terrain columns={columns} />
           </div>
         </div>
@@ -119,6 +119,7 @@ export default function Cover() {
       <div className="hero-copy">
         <div className="pitch" hidden={inspect}>
           <h1 className="headline">
+            <b className="sr-only">Ashwin Arul, </b>
             <span>
               <strong>Full Stack</strong>
             </span>{" "}
@@ -137,7 +138,7 @@ export default function Cover() {
               My story <ArrowDown />
             </a>
             <a href="/Ashwinarul_Resume.pdf" download>
-              Résumé <Download size={19} />
+              Resume <Download size={19} />
             </a>
           </div>
         </div>
@@ -187,11 +188,11 @@ export default function Cover() {
         >
           {paused ? <Play size={17} /> : <Pause size={17} />}
         </button>
-        <a href={site.github}>
+        <a href={site.github} target="_blank" rel="noreferrer">
           <Github size={19} />
           GitHub
         </a>
-        <a href={site.linkedin}>
+        <a href={site.linkedin} target="_blank" rel="noreferrer">
           <Linkedin size={19} />
           LinkedIn
         </a>

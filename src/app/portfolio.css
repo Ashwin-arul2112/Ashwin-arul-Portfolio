@@ -61,9 +61,6 @@ header {
   padding-inline: 0.7vw;
   font-size: clamp(17px, 1.24vw, 22px);
 }
-.only-tech {
-  display: none;
-}
 .btn {
   display: inline-flex;
   justify-content: center;
@@ -351,7 +348,7 @@ body:has(dialog[open]) {
 }
 #work,
 .jobs > div,
-#contact,
+:is(#contact, .lost),
 article {
   border-radius: 34px;
 }
@@ -401,6 +398,44 @@ article:last-of-type {
 .filters button[aria-pressed="true"] {
   background: var(--ink);
   color: white;
+}
+.area-note {
+  max-width: 30ch;
+  margin-top: 22px;
+  color: #39434a;
+  font-size: clamp(16px, 1.1vw, 19px);
+}
+.area-note span {
+  display: block;
+  margin-top: 6px;
+  color: var(--ink);
+  font-weight: 650;
+}
+/* Project status, such as “Live” or “In progress”. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: 12px;
+  padding: 2px 11px;
+  border: 1px solid #17233140;
+  border-radius: 99px;
+  font: 600 16px/1.5 var(--display);
+  font-style: normal;
+  letter-spacing: 0;
+  vertical-align: 0.2em;
+  white-space: nowrap;
+}
+.status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b98a2e;
+}
+.status[data-live]::before {
+  background: #2f8f5b;
+  box-shadow: 0 0 0 3px #2f8f5b26;
 }
 .jobs > div:not([hidden]) {
   animation: appear 0.45s both;
@@ -474,7 +509,7 @@ footer a {
 footer a:hover {
   text-decoration: underline;
 }
-#contact {
+:is(#contact, .lost) {
   background: var(--ink);
   color: var(--paper);
   text-align: center;
@@ -482,7 +517,8 @@ footer a:hover {
   margin-bottom: var(--gap);
 }
 #contact h1,
-#contact h2 {
+#contact h2,
+.lost h1 {
   font-size: min(11vw, 200px);
 }
 .email {
@@ -497,7 +533,7 @@ footer a:hover {
   width: 1em;
   height: 1em;
 }
-#contact .actions {
+:is(#contact, .lost) .actions {
   justify-content: center;
   gap: 3vw;
 }
@@ -530,12 +566,18 @@ article h2 {
   background: var(--ink);
   color: white;
 }
-.room {
-  padding: 15vh 0;
-}
 :focus-visible {
-  outline: 4px solid #4742fd;
-  outline-offset: 4px;
+  outline: 3px solid #b32919;
+  outline-offset: 3px;
+}
+/* Dark panels need a light ring to stay visible. */
+#contact :focus-visible,
+.lost :focus-visible {
+  outline-color: var(--paper);
+}
+/* Sections focused by script after an in-page link should not show a ring. */
+[tabindex="-1"]:focus {
+  outline: none;
 }
 
 @keyframes appear {
@@ -582,7 +624,7 @@ article h2 {
   @supports (animation-timeline: view()) {
     .cards button,
     #about,
-    #contact {
+    :is(#contact, .lost) {
       animation: reveal linear backwards;
       animation-timeline: view();
       animation-range: entry 0% entry 48%;
@@ -693,11 +735,11 @@ article h2 {
     margin-bottom: 16px;
     width: 80px;
   }
-  #contact {
+  :is(#contact, .lost) {
     padding: 40px 12px 20px;
   }
   footer,
-  #contact .actions {
+  :is(#contact, .lost) .actions {
     font-size: 16px;
     flex-wrap: wrap;
     justify-content: center;

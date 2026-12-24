@@ -4,6 +4,7 @@ import ScrollEngine from "@/components/ScrollEngine";
 import "lenis/dist/lenis.css";
 import Header from "@/components/Header";
 import { site } from "@/lib/site";
+import { pageById } from "@/lib/pages";
 import "@fontsource-variable/dm-sans";
 import "@fontsource/noto-sans-tamil/tamil-500.css";
 import "./portfolio.css";
@@ -16,37 +17,72 @@ import "./ink.css";
 import "./glass.css";
 import "./corner.css";
 
+const home = pageById("home");
+
 export const metadata = {
   metadataBase: new URL(site.url),
-  title: site.title,
-  description: site.description,
+  title: { default: home.title, template: `%s | ${site.name}, Full Stack Developer` },
+  description: home.description,
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
+  publisher: site.name,
+  category: "technology",
+  keywords: [
+    "Ashwin Arul",
+    "full stack developer",
+    "full stack software developer",
+    "React developer",
+    "Next.js developer",
+    "React Native developer",
+    "Node.js",
+    "PostgreSQL",
+    "web developer portfolio",
+  ],
   alternates: { canonical: "/" },
+  formatDetection: { telephone: false, address: false, email: false },
   openGraph: {
-    type: "website",
-    locale: "en_US",
+    type: "profile",
+    firstName: "Ashwin",
+    lastName: "Arul",
+    locale: site.locale,
     url: "/",
     siteName: site.name,
-    title: site.title,
-    description: site.description,
-    images: ["/portfolio-share.jpg"],
+    title: home.title,
+    description: home.description,
+    images: [site.share],
   },
   twitter: {
     card: "summary_large_image",
-    title: site.title,
-    description: site.description,
-    images: ["/portfolio-share.jpg"],
+    title: home.title,
+    description: home.description,
+    images: [site.share],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  // Paste the codes from Google Search Console and Bing Webmaster Tools into
+  // these environment variables to verify the domain.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION,
+    other: process.env.NEXT_PUBLIC_BING_VERIFICATION
+      ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION }
+      : undefined,
   },
 };
 
-export const viewport = { themeColor: "#faf9f6" };
+export const viewport = {
+  themeColor: "#faf9f6",
+  colorScheme: "light",
+};
 export default function RootLayout({ children }) {
   return (
     <html lang="en" data-scroll-behavior="smooth">

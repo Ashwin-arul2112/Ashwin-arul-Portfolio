@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ashwin Arul M, Full Stack Software Developer: Resume</title>
+<meta name="author" content="Ashwin Arul M">
+<meta name="description" content="Resume of Ashwin Arul M, full stack software developer at InkDabba. React, Next.js, React Native, Node.js, PostgreSQL and Supabase.">
+<meta name="keywords" content="Ashwin Arul, full stack developer, software developer, React, Next.js, React Native, Node.js, Express, PostgreSQL, Supabase, Python, Docker, resume">
+<style>
+  /* The portfolio's typeface, DM Sans, as static instances made from the
+     variable font: Chrome embeds variable fonts as Type 3 glyphs, which some
+     viewers and resume parsers handle badly. Text faces use optical size 11,
+     the name uses 36. */
+  @font-face { font-family: "DM Sans"; font-weight: 400; src: url("fonts/DMSans-Text-Regular.ttf") format("truetype"); }
+  @font-face { font-family: "DM Sans"; font-weight: 500; src: url("fonts/DMSans-Text-Medium.ttf") format("truetype"); }
+  @font-face { font-family: "DM Sans"; font-weight: 600; src: url("fonts/DMSans-Text-SemiBold.ttf") format("truetype"); }
+  @font-face { font-family: "DM Sans"; font-weight: 700; src: url("fonts/DMSans-Text-Bold.ttf") format("truetype"); }
+  @font-face { font-family: "DM Sans Display"; font-weight: 600; src: url("fonts/DMSans-Display-SemiBold.ttf") format("truetype"); }
+
+  @page { size: A4; margin: 0; }
+
+  :root {
+    --paper: #faf9f6;
+    --ink: #151e26;
+    --muted: #39434a;
+    --soft: #5d666c;
+    --red: #c73222;
+    --green: #2f7a4b;
+    --rule: rgb(21 30 38 / 0.14);
+    --label: 27mm;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { background: var(--paper); }
+
+  body {
+    width: 210mm;
+    height: 297mm;
+    padding: 11.5mm 13mm 9mm;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 8.4pt/1.4 "DM Sans", sans-serif;
+    font-kerning: normal;
+    font-variant-ligatures: no-common-ligatures;
+    letter-spacing: -0.005em;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 4.5mm;
+    padding-bottom: 3mm;
+    border-bottom: 1px solid var(--ink);
+  }
+  .logo { width: 15mm; height: auto; display: block; }
+  h1 {
+    font-size: 27pt;
+    font-weight: 600;
+    font-family: "DM Sans Display", "DM Sans", sans-serif;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    margin-left: -0.04em;
+  }
+  h1 em { font-style: normal; color: var(--red); }
+  .role {
+    margin-top: 1.6mm;
+    font-size: 11pt;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--muted);
+  }
+  .contact {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3.6mm;
+    padding-top: 2.6mm;
+    border-top: 1px solid var(--rule);
+    font-size: 8.2pt;
+    font-weight: 500;
+    font-style: normal;
+  }
+  .contact a { white-space: nowrap; border-bottom: 0.6pt solid rgb(199 50 34 / 0.4); }
+  .qr {
+    display: flex;
+    align-items: center;
+    gap: 2.6mm;
+    font-size: 7.4pt;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: right;
+    color: var(--muted);
+  }
+  .qr img { width: 15mm; height: 15mm; display: block; }
+
+  /* Sections: a label column and a content column */
+  main { flex: 1; display: flex; flex-direction: column; }
+  section {
+    display: grid;
+    grid-template-columns: var(--label) 1fr;
+    padding: 3.6mm 0 3.5mm;
+    border-bottom: 1px solid var(--rule);
+  }
+  section:last-child { border-bottom: 0; }
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 1.6mm;
+    font-size: 8.3pt;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.42;
+  }
+  h2::before {
+    content: "";
+    width: 1.6mm;
+    height: 1.6mm;
+    border-radius: 50%;
+    background: var(--red);
+    flex: none;
+    transform: translateY(-0.2mm);
+  }
+
+  .summary { font-size: 9pt; color: var(--ink); max-width: 158mm; }
+  .summary strong { font-weight: 600; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 22mm 1fr; row-gap: 0.7mm; }
+  .skills dt { font-weight: 600; }
+  .skills dd { color: var(--muted); }
+
+  /* Jobs, groups and items */
+  .job + .job { margin-top: 3.2mm; }
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4mm;
+  }
+  h3 { font-size: 10pt; font-weight: 700; letter-spacing: -0.025em; line-height: 1.3; }
+  h3 span { font-weight: 500; color: var(--muted); }
+  time, .when {
+    flex: none;
+    font-size: 8.3pt;
+    font-weight: 500;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .group {
+    margin-top: 2.6mm;
+    font-size: 7.4pt;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--red);
+  }
+  .item { margin-top: 1.6mm; break-inside: avoid; }
+  .group + .item { margin-top: 0.9mm; }
+  h4 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 1.8mm;
+    font-size: 8.85pt;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+  .tech { font-weight: 400; color: var(--soft); font-size: 8.1pt; }
+  .tech::before { content: "· "; color: var(--soft); }
+  .status {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 1mm;
+    padding: 0.05mm 1.6mm 0.15mm;
+    border: 0.6pt solid var(--rule);
+    border-radius: 99px;
+    font-size: 6.9pt;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+  .status::before {
+    content: "";
+    width: 1.1mm;
+    height: 1.1mm;
+    border-radius: 50%;
+    background: var(--soft);
+  }
+  .status.live { color: var(--green); border-color: rgb(47 122 75 / 0.35); }
+  .status.live::before { background: var(--green); }
+
+  ul { list-style: none; margin-top: 0.35mm; }
+  li {
+    position: relative;
+    padding-left: 3.2mm;
+    color: var(--muted);
+  }
+  li + li { margin-top: 0.15mm; }
+  li::before {
+    content: "";
+    position: absolute;
+    left: 0.4mm;
+    top: 0.68em;
+    width: 1.3mm;
+    height: 0.55pt;
+    background: var(--red);
+  }
+  p.line { color: var(--muted); }
+  .link { border-bottom: 0.6pt solid rgb(199 50 34 / 0.45); color: var(--ink); font-weight: 500; }
+
+  /* Projects as three columns */
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; }
+  .projects .item { margin: 0; }
+  .projects h4 { display: block; line-height: 1.3; }
+  .projects .tech { display: block; margin-top: 0.3mm; }
+  .projects .tech::before { content: ""; }
+  .projects p { color: var(--muted); margin-top: 0.8mm; }
+  .projects .link { display: inline-block; margin-top: 1mm; font-size: 7.9pt; }
+
+  /* Education */
+  .rows .head + .head { margin-top: 0.9mm; }
+  .rows strong { font-weight: 600; }
+  .rows span { color: var(--muted); }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 2.6mm;
+    border-top: 1px solid var(--ink);
+    font-size: 7.4pt;
+    font-weight: 500;
+    color: var(--soft);
+  }
+  footer a { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+  <header>
+    <img class="logo" src="../../public/logo/Asset-1.svg" alt="AA logo">
+    <div>
+      <h1>Ashwin Arul M<em>.</em></h1>
+      <p class="role">Full Stack Software Developer</p>
+    </div>
+    <a class="qr" href="https://ashwinarul.com">
+      <span>Scan to try my<br>projects online</span>
+      <img src="qr.svg" alt="QR code for ashwinarul.com">
+    </a>
+    <address class="contact">
+        <a href="tel:+919342899751">+91 93428 99751</a>
+        <a href="mailto:ashwinarul2104@gmail.com">ashwinarul2104@gmail.com</a>
+        <a href="https://ashwinarul.com">ashwinarul.com</a>
+        <a href="https://www.linkedin.com/in/ashwin-arul2112/">linkedin.com/in/ashwin-arul2112</a>
+        <a href="https://github.com/Ashwin-arul2112">github.com/Ashwin-arul2112</a>
+    </address>
+  </header>
+
+  <main>
+    <section>
+      <h2>Summary</h2>
+      <p class="summary">
+        Full stack developer with one year at <strong>InkDabba</strong>, building client websites and phone apps,
+        internal business tools and interactive installations. I design the interface, write the code and run the
+        servers behind it, with <strong>React, Next.js, React Native, Node.js and PostgreSQL</strong>.
+      </p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <dl class="skills">
+        <dt>Frontend</dt>
+        <dd>React, Next.js, TypeScript, JavaScript, React Native, Expo, Vite, HTML, CSS, Tailwind CSS</dd>
+        <dt>Backend</dt>
+        <dd>Node.js, Express.js, Python, REST APIs, WebSockets, Selenium, OpenCV</dd>
+        <dt>Database</dt>
+        <dd>PostgreSQL, Supabase, MongoDB, MySQL</dd>
+        <dt>Cloud &amp; tools</dt>
+        <dd>Linux (Ubuntu), Docker, Nginx, Vercel, Google Cloud Console, Git, GitHub, Figma</dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div>
+        <article class="job">
+          <div class="head">
+            <h3>Full Stack Software Developer <span>· InkDabba</span></h3>
+            <time datetime="2026-01">Jan 2026 – Present</time>
+          </div>
+
+          <p class="group">Client products</p>
+          <div class="item">
+            <h4>SR Naidu Realty, website and Android app <span class="status live">Live</span>
+              <span class="tech">Next.js, React Native, Expo, Supabase, PostgreSQL</span></h4>
+            <ul>
+              <li>Built a real estate platform with separate access for buyers, sellers, realtors, executives and admins.</li>
+              <li>Added listings, search, enquiries, realtor reports, SMS OTP sign-in (MSG91) and Google Maps search.</li>
+              <li>Moved the site from Wix to Next.js on an Ubuntu VPS with Nginx and Docker; shipped the app to Google Play.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h4>More client work</h4>
+            <p class="line">PathologyMCQ, lessons and MCQ tests for medical students (WordPress, Cloudflare R2) · The 8th Element website ·
+              Anandhaas predict-and-win app · An interactive pitch website for a Campa film partnership</p>
+          </div>
+
+          <p class="group">Internal tools and automation</p>
+          <div class="item">
+            <h4>Dabba’s Ledger, billing and expenses <span class="status live">In use</span>
+              <span class="tech">Node.js, Express.js, Supabase, PostgreSQL, Vercel</span></h4>
+            <ul>
+              <li>Billing for several companies that replaces paid accounting software: invoices, payments, expenses, dashboard.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h4>Servers, automation and the project showcase
+              <span class="tech">Ubuntu, Nginx, Docker, Selenium, Expo, SQLite, n8n</span></h4>
+            <ul>
+              <li>Run Ubuntu servers with Nginx and self-hosted Supabase in Docker; handle domains and deployments.</li>
+              <li>Built an Instagram tracker that ranks accounts on one dashboard, and automated gold and silver price posters.</li>
+              <li>Built a project showcase with an admin CMS, and an offline-first iPad app that keeps media on the device.</li>
+            </ul>
+          </div>
+
+          <p class="group">Interactive and event tech</p>
+          <div class="item">
+            <h4>Tactyle <span class="status live">Live</span>
+              <span class="tech">JavaScript, WebSockets, Ubuntu</span></h4>
+            <ul>
+              <li>Built the real-time link that lets visitors scan a QR code and control large displays from their phone.</li>
+            </ul>
+          </div>
+          <div class="item">
+            <h4>Camera experiences
+              <span class="tech">Python, OpenCV, MediaPipe, PyTorch</span></h4>
+            <ul>
+              <li>Built an event photobooth with live person detection, and webcam body tracking with background removal.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="head">
+            <h3>Python Developer Intern <span>· Softrix</span></h3>
+            <time datetime="2022-06">Jun 2022 – Jul 2022</time>
+          </div>
+          <ul>
+            <li>Wrote Python scripts that automate internal workflows, and debugged and refactored existing code.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="projects">
+        <div class="item">
+          <h4>TamilNet for Kids <span class="tech">Python, CNN, JavaScript, MongoDB</span></h4>
+          <p>Recognises handwritten Tamil letters in real time and gives children live feedback as they trace.</p>
+          <a class="link" href="https://github.com/Ashwin-arul2112/Tamil-Net-for-kids">Code on GitHub</a>
+        </div>
+        <div class="item">
+          <h4>Image Encryption System <span class="tech">Python</span></h4>
+          <p>Encrypts and decrypts images with a password, with a preview and live progress.</p>
+          <a class="link" href="https://github.com/Ashwin-arul2112/Image-encryption-system">Code on GitHub</a>
+        </div>
+        <div class="item">
+          <h4>URL Threat Analyzer <span class="tech">Python, JavaScript, MongoDB</span></h4>
+          <p>Flags warning signs in a link: a bare IP address, a hidden @, look-alike letters, bait words.</p>
+          <a class="link" href="https://github.com/Ashwin-arul2112/URL-Threat-Analyzer">Code on GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="rows">
+        <div class="head">
+          <p><strong>B.E. Computer Science and Engineering</strong>&nbsp;<span>· College of Engineering, Guindy, Anna University</span></p>
+          <time datetime="2023-08">Aug 2023 – Jul 2026</time>
+        </div>
+        <div class="head">
+          <p><strong>Diploma in Computer Engineering</strong>&nbsp;<span>· Muthayammal Polytechnic College, Rasipuram</span></p>
+          <time datetime="2021-06">Jun 2021 – Apr 2023</time>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Leadership</h2>
+      <div>
+        <div class="head">
+          <h3 style="font-size: 8.85pt">Logistics Organiser <span>· SAAS, CEG</span></h3>
+          <span class="when">2023 – 2025</span>
+        </div>
+        <ul>
+          <li>Managed schedules, resources and on-ground operations for one of the largest cultural festivals on campus.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Try my projects in your browser at <a href="https://ashwinarul.com/projects">ashwinarul.com/projects</a></span>
+    <span data-updated>Updated December 2026</span>
+  </footer>
+</body>
+</html>

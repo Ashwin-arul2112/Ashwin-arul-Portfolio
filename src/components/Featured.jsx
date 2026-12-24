@@ -25,9 +25,9 @@ export default function Featured({ solo }) {
   const Title = solo ? "h2" : "h3";
   return (
     <div className="featured">
-      {highlights.map(({ project, image, title, description, stack }) => (
+      {highlights.map(({ project, image, title, description, stack }, i) => (
         <div className="case" key={title}>
-          <SystemView image={image} title={title} />
+          <SystemView image={image} title={title} lead={solo && i === 0} />
           <div className="case-copy">
             <Title>{title}</Title>
             <p>{description}</p>
@@ -36,7 +36,7 @@ export default function Featured({ solo }) {
                 <li key={t}>{t}</li>
               ))}
             </ul>
-            <a className="visit" href={project.link[0]}>
+            <a className="visit" href={project.link[0]} target="_blank" rel="noreferrer">
               Visit website <ArrowUpRight />
             </a>
           </div>

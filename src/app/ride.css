@@ -1,4 +1,4 @@
-#contact footer {
+:is(#contact, .lost) footer {
   --bike-width: clamp(156px, 19vw, 320px);
   position: relative;
   margin-top: calc(var(--bike-width) * .88 + 24px);

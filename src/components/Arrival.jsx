@@ -93,6 +93,7 @@ export default function Arrival() {
     <div
       ref={root}
       className="arrival"
+      role="status"
       aria-label="Loading Ashwin Arul’s portfolio"
     >
       <div className="intro-mark">

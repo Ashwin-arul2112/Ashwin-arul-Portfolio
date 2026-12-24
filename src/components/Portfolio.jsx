@@ -14,6 +14,7 @@ import Copy from "./Copy";
 import Ride from "./Ride";
 import { Sketch } from "./Ink";
 import Portraits from "./Portraits";
+import StructuredData from "./StructuredData";
 
 function Work({ solo }) {
   const Title = solo ? "h1" : "h2";
@@ -72,7 +73,7 @@ function About({ solo }) {
             Education <ArrowUpRight />
           </Link>
           <a href="/Ashwinarul_Resume.pdf" download>
-            Résumé <Download size={20} />
+            Resume <Download size={20} />
           </a>
         </div>
       </div>
@@ -104,17 +105,25 @@ function Contact({ solo }) {
   const Title = solo ? "h1" : "h2";
   return (
     <section id="contact" className="block-section">
-      <Image className="lake" src="/lake.webp" fill alt="" unoptimized />
+      <Image
+        className="lake"
+        src="/lake.webp"
+        fill
+        alt=""
+        loading={solo ? "eager" : "lazy"}
+        fetchPriority={solo ? "high" : undefined}
+        unoptimized
+      />
       <Title>Get in touch</Title>
       <a className="email" href={"mailto:" + site.email}>
         {site.email} <ArrowUpRight />
       </a>
       <div className="actions">
         <Copy />
-        <a href={site.github}>
+        <a href={site.github} target="_blank" rel="noreferrer">
           GitHub <ArrowUpRight />
         </a>
-        <a href={site.linkedin}>
+        <a href={site.linkedin} target="_blank" rel="noreferrer">
           LinkedIn <ArrowUpRight />
         </a>
       </div>
@@ -140,11 +149,13 @@ export default function Portfolio({ page }) {
   const Chapter = chapters[page];
   return Chapter ? (
     <>
+      <StructuredData page={page} />
       <Chapter solo />
       {page !== "contact" && <Contact />}
     </>
   ) : (
     <>
+      <StructuredData />
       <Cover />
       <LifeStory />
       <Playground />

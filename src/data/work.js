@@ -1,23 +1,18 @@
-// Ashwin's job at InkDabba, for the Work room (components/Work.jsx).
-// Each area is one step. For every project:
-//   plain / text  – the everyday-words and developer-words description
-//   did           – what Ashwin built or handled (shown in tech words)
-//   status        – leave it out when unsure; it is shown as a label
-//   link          – ["https://…", "Button text"], leave it out when there is none
+// The InkDabba job, shown in the Work section. Each area is one filter. For every project:
+//   plain  – one everyday sentence shown under the name
+//   text   – the full description
+//   did    – what Ashwin built or handled
+//   status – shown as a label; leave it out when unsure
+//   link   – ["https://…", "Button text"], leave it out when there is none
 export const JOB = {
   company: "InkDabba",
   role: "Full Stack Software Developer",
-  duration: "January 2025 – Present",
-  plain: "I build websites, apps and tools, and keep them online.",
-  text: "Full-stack development across web and mobile apps, databases and sign-in, third-party integrations, Linux hosting and automation, from planning to deployment.",
+  duration: "January 2026 – Present",
 };
 
 export const AREAS = [
   {
     title: "Client products",
-    plainTitle: "For clients",
-    window: "client work",
-    plain: "Websites and apps for real businesses.",
     text: "Full-stack web and mobile products for InkDabba’s clients.",
     projects: [
       {
@@ -89,9 +84,6 @@ export const AREAS = [
   },
   {
     title: "Internal tools & automation",
-    plainTitle: "For the team",
-    window: "team tools",
-    plain: "Tools that save our team time.",
     text: "Business software, automation and infrastructure for InkDabba itself.",
     projects: [
       {
@@ -156,9 +148,6 @@ export const AREAS = [
   },
   {
     title: "Interactive & event tech",
-    plainTitle: "Things to play with",
-    window: "interactive",
-    plain: "Things you use with your hands, your phone or your whole body.",
     text: "Real-time, camera-based and gamified experiences for brands and events.",
     projects: [
       {

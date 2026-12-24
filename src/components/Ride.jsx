@@ -375,8 +375,8 @@ export default function Ride() {
           <span className="bike-body">
             <Image
               src="/ride/classic-350.webp"
-              width={1536}
-              height={1094}
+              width={768}
+              height={547}
               alt=""
               unoptimized
               draggable={false}

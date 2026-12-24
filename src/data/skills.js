@@ -1,7 +1,6 @@
 export const STACKS = [
   {
     title: "Frontend",
-    plainTitle: "What you see",
     tone: "pill-solid",
     skills: [
       ["React", "Builds a page out of small parts that can be used again."],
@@ -24,7 +23,6 @@ export const STACKS = [
   },
   {
     title: "Backend",
-    plainTitle: "Behind the scenes",
     tone: "",
     skills: [
       [
@@ -49,7 +47,6 @@ export const STACKS = [
   },
   {
     title: "Database",
-    plainTitle: "Where things are kept",
     tone: "pill-light",
     skills: [
       ["MongoDB", "Keeps information in flexible folders."],
@@ -63,7 +60,6 @@ export const STACKS = [
   },
   {
     title: "Cloud & Tools",
-    plainTitle: "My toolbox",
     tone: "pill-white",
     skills: [
       [

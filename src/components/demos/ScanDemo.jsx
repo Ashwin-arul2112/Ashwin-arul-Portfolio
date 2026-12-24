@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Say from "@/components/Say";
+import { CircleCheck, TriangleAlert } from "lucide-react";
 
 const SAMPLES = {
   safe: "https://github.com/Ashwin-arul2112",
@@ -24,20 +24,20 @@ function inspect(text) {
   const shown = `${url.username} ${host}`;
   const numeric = /^\d+(\.\d+){3}$|^\[/.test(host);
   return [
-    ["Encrypted connection", "Private connection (https)", url.protocol === "https:"],
-    ["Named site, not a raw IP address", "Has a name, not just numbers", !numeric],
-    ["No @ hiding the real address", "No @ hiding the real address", !url.username],
-    ["Short enough to read", "Short enough to read", value.length <= 60],
-    ["Few subdomains", "Not too many dots", numeric || host.split(".").length <= 3],
-    ["No look-alike characters", "No look-alike letters", !host.includes("xn--")],
-    ["No bait words in the domain", "No bait words like “login”", !BAIT.test(shown)],
+    ["Private connection (https)", url.protocol === "https:"],
+    ["Has a name, not just numbers", !numeric],
+    ["No @ hiding the real address", !url.username],
+    ["Short enough to read", value.length <= 60],
+    ["Not too many dots", numeric || host.split(".").length <= 3],
+    ["No look-alike letters", !host.includes("xn--")],
+    ["No bait words like “login”", !BAIT.test(shown)],
   ];
 }
 
 export default function ScanDemo() {
   const [text, setText] = useState(SAMPLES.risky);
   const checks = inspect(text);
-  const flags = checks?.filter(([, , ok]) => !ok).length ?? 0;
+  const flags = checks?.filter(([, ok]) => !ok).length ?? 0;
 
   const verdict = !checks
     ? { text: "Type a web address", tone: "text-dim" }
@@ -80,20 +80,22 @@ export default function ScanDemo() {
       </div>
 
       <ul className="grid flex-1 content-center gap-x-6 px-4 py-2 sm:grid-cols-2 md:px-6">
-        {(checks ?? []).map(([name, plain, ok]) => (
-          <li key={name} className="flex items-center gap-3 py-1.5 leading-tight">
-            <span
-              className={`shrink-0 font-bold ${ok ? "text-dim" : "text-accent"}`}
-              aria-hidden="true"
-            >
-              <Say simple={ok ? "[ ok ]" : "[ !! ]"} tech={ok ? "[pass]" : "[FAIL]"} />
-            </span>
-            <span>
-              <Say simple={plain} tech={name} />
-              <span className="sr-only">{ok ? ": passed" : ": failed"}</span>
-            </span>
-          </li>
-        ))}
+        {(checks ?? []).map(([name, ok]) => {
+          const Mark = ok ? CircleCheck : TriangleAlert;
+          return (
+            <li key={name} className="flex items-center gap-3 py-1.5 leading-tight">
+              <Mark
+                size={20}
+                aria-hidden="true"
+                className={`shrink-0 ${ok ? "text-dim" : "text-accent"}`}
+              />
+              <span className={ok ? "text-dim" : undefined}>
+                {name}
+                <span className="sr-only">{ok ? ": passed" : ": warning"}</span>
+              </span>
+            </li>
+          );
+        })}
       </ul>
 
       <p

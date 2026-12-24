@@ -48,7 +48,7 @@ const flows = {
     ],
   ],
 };
-export default function SystemView({ image, title }) {
+export default function SystemView({ image, title, lead }) {
   const [inside, inspect] = useState(false);
   const [step, select] = useState(0);
   const steps = flows[image];
@@ -96,6 +96,8 @@ export default function SystemView({ image, title }) {
             width={1350}
             height={900}
             alt={title + " homepage"}
+            preload={lead}
+            fetchPriority={lead ? "high" : undefined}
             unoptimized
           />
         )}

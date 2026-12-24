@@ -84,7 +84,7 @@ export default function Header() {
       <NavLens />
       <Anchor href={href("home")} className="brand" aria-label="Ashwin Arul home" onClick={() => setOpen(false)}>
         <span className="monogram">
-          <Image className="logo" src="/logo/Asset-1.svg" width={46} height={48} alt="" priority />
+          <Image className="logo" src="/logo/Asset-1.svg" width={46} height={48} alt="" preload />
           <svg viewBox="0 0 54 54" aria-hidden="true">
             <motion.circle cx="27" cy="27" r="26" fill="none" stroke="currentColor" strokeWidth="2" style={{pathLength: scrollYProgress}} />
           </svg>

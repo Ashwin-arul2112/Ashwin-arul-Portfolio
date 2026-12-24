@@ -25,7 +25,7 @@ export default function Playground({ solo }) {
       </div>
 
       <div className="cards">
-        {projects.map((p, i) => (
+        {projects.map((p) => (
           <button
             key={p.title}
             onClick={(event) => {
@@ -40,7 +40,7 @@ export default function Playground({ solo }) {
             aria-haspopup="dialog"
           >
             <ProjectArt type={p.tryIt} />
-            <span>{i === 1 ? "Image Encryption" : p.title}</span>
+            <span>{p.short || p.title}</span>
             <small>{p.preview}</small>
             <b>
               Try demo <ArrowUpRight size={19} />
@@ -79,7 +79,7 @@ export default function Playground({ solo }) {
               <Demo image={project.image} />
             </div>
             <div className="actions">
-              <a href={project.github}>
+              <a href={project.github} target="_blank" rel="noreferrer">
                 Source code <ArrowUpRight />
               </a>
               <a href={project.image} target="_blank" rel="noreferrer">

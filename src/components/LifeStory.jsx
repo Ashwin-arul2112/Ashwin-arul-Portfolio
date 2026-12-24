@@ -48,6 +48,7 @@ function Frame({ year, index }) {
           className="scenery"
           src={"/journey/" + year.place + ".webp"}
           fill
+          fetchPriority="low"
           unoptimized
         />
       </div>
@@ -56,6 +57,7 @@ function Frame({ year, index }) {
           alt=""
           src={"/journey/" + year.pose + ".webp"}
           fill
+          fetchPriority="low"
           unoptimized
         />
       </div>
