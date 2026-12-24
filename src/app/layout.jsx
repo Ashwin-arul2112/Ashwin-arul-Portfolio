@@ -3,6 +3,7 @@ import Pointer from "@/components/Pointer";
 import ScrollEngine from "@/components/ScrollEngine";
 import "lenis/dist/lenis.css";
 import Header from "@/components/Header";
+import Terminal from "@/components/Terminal";
 import { site } from "@/lib/site";
 import { pageById } from "@/lib/pages";
 import "@fontsource-variable/dm-sans";
@@ -16,6 +17,7 @@ import "./ride.css";
 import "./ink.css";
 import "./glass.css";
 import "./corner.css";
+import "./terminal.css";
 
 const home = pageById("home");
 
@@ -90,6 +92,7 @@ export default function RootLayout({ children }) {
         <Arrival />
         <Pointer />
         <Header />
+        <Terminal />
         <ScrollEngine />
         <main id="main">{children}</main>
       </body>

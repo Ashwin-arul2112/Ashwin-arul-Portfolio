@@ -10,11 +10,25 @@ export const JOB = {
   duration: "January 2026 – Present",
 };
 
+export const MOVR = {
+  name: "movr.fit",
+  plain: "An online strength coaching website.",
+  text: "For my first project at InkDabba, I built the UI for this strength coaching site. I kept the free consultation button visible without scrolling on desktop and mobile.",
+  tech: ["UI development", "Responsive layout"],
+  status: "Live",
+  link: ["https://movrfit.com/", "Visit the website"],
+  logoDesigner: {
+    name: "Akash Murugesan",
+    url: "https://www.linkedin.com/in/akash-murugesan-70896420b/",
+  },
+};
+
 export const AREAS = [
   {
     title: "Client products",
-    text: "Full-stack web and mobile products for InkDabba’s clients.",
+    text: "Websites and mobile apps for InkDabba’s clients.",
     projects: [
+      MOVR,
       {
         name: "SR Naidu Realty: website",
         plain: "Find, buy and sell homes and land, all in one place.",

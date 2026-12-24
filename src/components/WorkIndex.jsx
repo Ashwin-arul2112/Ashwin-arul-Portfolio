@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Plus, ArrowUpRight } from "lucide-react";
 import Contour from "./Contour";
+import LogoCredit from "./LogoCredit";
 import { AREAS } from "@/data/work";
 export default function WorkIndex() {
   const [selected, setSelected] = useState(0);
@@ -43,6 +44,7 @@ export default function WorkIndex() {
                   <Plus />
                 </summary>
                 <p>{p.text}</p>
+                <LogoCredit designer={p.logoDesigner} />
                 {p.did && (
                   <ul>
                     {p.did.map((line) => (

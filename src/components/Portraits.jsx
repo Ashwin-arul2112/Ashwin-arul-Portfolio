@@ -5,14 +5,18 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { CodePatch } from "./Ink";
 
 const photos = [
-  ["/Ashwin-arul.jpg", "Ashwin Arul"],
-  ["/journey/coast.webp", "Illustration of Ashwin at the beach"],
-  ["/journey/horizon.webp", "Ashwin watching the sunset over the sea"],
+  ["/Ashwin-arul.jpg", "Ashwin Arul",
+    "I’m a developer and designer. I wanted you to meet the person behind the work, so I turned my photos into a story you can flip through."],
+  ["/journey/coast.webp", "Illustration of Ashwin at the beach",
+    "Away from my desk, give me the keys to my red Royal Enfield and a road that ends at the beach."],
+  ["/journey/horizon.webp", "Ashwin watching the sunset over the sea",
+    "Some things I’ll always keep. My college laptop is one of them. Every project here started on that keyboard."],
 ];
 
-export default function Portraits({ solo }) {
+export default function Portraits({ solo, heading, children }) {
   const [index, setIndex] = useState(0);
   const start = useRef(null);
   const still = useReducedMotion();
@@ -21,6 +25,7 @@ export default function Portraits({ solo }) {
   }
 
   return (
+    <>
     <div className="portrait" role="group" aria-label="Portraits of Ashwin">
       <div className="prints"
         onTouchStart={e => { start.current = e.touches[0]; }}
@@ -50,6 +55,7 @@ export default function Portraits({ solo }) {
             </motion.div>
           );
         })}
+        <CodePatch />
       </div>
       <div className="print-controls">
         <button type="button" onClick={() => turn(-1)} aria-label="Previous portrait"><ArrowLeft /></button>
@@ -57,5 +63,30 @@ export default function Portraits({ solo }) {
         <button type="button" onClick={() => turn(1)} aria-label="Next portrait"><ArrowRight /></button>
       </div>
     </div>
+    <div className="about-intro">
+      {heading}
+      <div className="about-stage" data-photo={index}>
+        <div className="about-bubble" aria-live="polite">
+          <svg className="bubble-tail" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="-4" y="12" width="5" height="18" fill="var(--bubble)" />
+            <path d="M0 12 30 1 0 30" fill="var(--bubble)" stroke="currentColor"
+              strokeWidth="2" strokeLinejoin="round" strokeLinecap="round"
+              vectorEffect="non-scaling-stroke" />
+          </svg>
+          <p key={index}>{photos[index][2]}</p>
+        </div>
+        <button type="button" onClick={() => turn(1)} aria-label="Next story and portrait">
+          <svg viewBox="0 0 160 180" aria-hidden="true">
+            <circle cx="87" cy="91" r="69" />
+            <path d="M8 42q12-4 17 6 3-11 15-13m-23-14q7-3 12 3 1-8 10-10"
+              fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
+          <Image src="/journey/presenter.webp" width={420} height={746} unoptimized
+            alt="Ashwin on stage with a headset microphone" />
+        </button>
+      </div>
+      {children}
+    </div>
+    </>
   );
 }

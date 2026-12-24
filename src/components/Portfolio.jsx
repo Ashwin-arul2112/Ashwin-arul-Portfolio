@@ -12,9 +12,33 @@ import Playground from "./Playground";
 import Tools from "./Tools";
 import Copy from "./Copy";
 import Ride from "./Ride";
-import { Sketch } from "./Ink";
+import { Lettering, Sketch } from "./Ink";
 import Portraits from "./Portraits";
 import StructuredData from "./StructuredData";
+
+function CollegeLaptop() {
+  return (
+    <aside className="loq" aria-labelledby="loq-title">
+      <div className="loq-art">
+        <Image src="/journey/loq.webp" alt="My Lenovo LOQ with its red Mustang and white racing stripes"
+          width={980} height={653} unoptimized />
+        <svg className="loq-heart" viewBox="0 0 96 88" aria-hidden="true"
+          strokeLinecap="round" strokeLinejoin="round" strokeWidth="4">
+          <path fill="#fc7257" stroke="#622e23" d="M39 71C26 58 1 22 20 15Q33 10 43 33C63 4 91 24 67 46Z" />
+          <path fill="none" stroke="#fff5dc" d="M22 25q3-4 8 3" />
+          <path fill="none" stroke="#bc3926" d="M61 10 67 3m10 14 10-5m-4 17 9 1" />
+        </svg>
+      </div>
+      <div>
+        <h2 id="loq-title">My Lenovo LOQ</h2>
+        <p>I bought it in college and built every project you see here on it.
+          It’s the best thing I’ve ever bought. Even when it’s time to upgrade,
+          I’m keeping this one.</p>
+        <a className="visit" href="#projects">See what I built <ArrowUpRight /></a>
+      </div>
+    </aside>
+  );
+}
 
 function Work({ solo }) {
   const Title = solo ? "h1" : "h2";
@@ -23,10 +47,10 @@ function Work({ solo }) {
       <div className="company">
         <div>
           <p className="dates">{JOB.duration}</p>
-          <Title>Building at {JOB.company}</Title>
+          <Title><Lettering>{`Building at ${JOB.company}`}</Lettering></Title>
           <p>
-            I joined InkDabba as a full stack developer during college. Here are
-            two products I helped build.
+            I joined InkDabba during college. I started with a coaching website
+            and went on to build a real estate platform and interactive displays.
           </p>
         </div>
         <Image
@@ -58,13 +82,7 @@ function About({ solo }) {
   const Title = solo ? "h1" : "h2";
   return (
     <section id="about" className="block-section">
-      <Portraits solo={solo} />
-      <div>
-        <Title>Hi, I’m Ashwin.</Title>
-        <p>
-          I design the interface, write the code and run the servers behind it.
-          I work with React, React Native, Node.js and PostgreSQL.
-        </p>
+      <Portraits solo={solo} heading={<Title><Lettering>Hi, I’m Ashwin.</Lettering></Title>}>
         <div className="actions">
           <Link className="btn" href="/skills">
             Skills <ArrowUpRight />
@@ -76,7 +94,7 @@ function About({ solo }) {
             Resume <Download size={20} />
           </a>
         </div>
-      </div>
+      </Portraits>
     </section>
   );
 }
@@ -114,21 +132,29 @@ function Contact({ solo }) {
         fetchPriority={solo ? "high" : undefined}
         unoptimized
       />
-      <Title>Get in touch</Title>
-      <a className="email" href={"mailto:" + site.email}>
-        {site.email} <ArrowUpRight />
-      </a>
-      <div className="actions">
+      <div className="night-sky" aria-hidden="true">
+        <i /><i /><i />
+      </div>
+      <Title><Lettering>Let’s talk</Lettering><span className="sunset-dot">.</span></Title>
+      <div className="mail-row">
+        <a className="email" href={"mailto:" + site.email}>
+          {site.email} <ArrowUpRight />
+        </a>
         <Copy />
+      </div>
+      <div className="actions">
         <a href={site.github} target="_blank" rel="noreferrer">
           GitHub <ArrowUpRight />
         </a>
         <a href={site.linkedin} target="_blank" rel="noreferrer">
           LinkedIn <ArrowUpRight />
         </a>
+        <a href="/Ashwinarul_Resume.pdf" download>
+          Resume <Download size={18} />
+        </a>
       </div>
       <footer>
-        <Ride />
+        <Ride controls />
         <span>© {new Date().getFullYear()} Ashwin Arul</span>
         <Link href="/#home">
           Back to top <ArrowUp />
@@ -158,6 +184,7 @@ export default function Portfolio({ page }) {
       <StructuredData />
       <Cover />
       <LifeStory />
+      <CollegeLaptop />
       <Playground />
       <Work />
       <Tools />

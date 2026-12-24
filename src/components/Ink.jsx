@@ -1,5 +1,41 @@
 import { gsap } from "@/lib/gsap";
 
+export function Lettering({ children }) {
+  return children.split(" ").map((word, index) => (
+    <span key={index}>{index > 0 && " "}<span className="ink-word">{word}</span></span>
+  ));
+}
+
+export function Branch({ layer }) {
+  return (
+    <svg className="git-sketch" viewBox="0 0 184 66" aria-hidden="true"
+      fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round">
+      <path pathLength="1" d="M14 45Q66 40 158 44M38 43C64 43 53 13 85 14S113 43 138 43" />
+      <path stroke="var(--red)" d="M163 24l3-10m6 15 9-6m-8 15 8 1" />
+      {[[14,45],[85,14],[95,43],[152,44]].map(([x,y], i) => (
+        <circle key={i} cx={x} cy={y} r="8" data-active={i === layer} />
+      ))}
+    </svg>
+  );
+}
+
+export function CodePatch() {
+  return (
+    <svg className="code-patch" viewBox="0 0 120 120" aria-hidden="true">
+      <circle cx="60" cy="60" r="57" fill="#182c3c" stroke="#fff4da" strokeWidth="4" />
+      <circle cx="60" cy="60" r="51" fill="none" stroke="#f7d4a5" strokeWidth="2" strokeDasharray="4 3" />
+      <circle cx="60" cy="60" r="45" fill="#ffdfab" />
+      <circle cx="76" cy="40" r="16" fill="#df472a" />
+      <path fill="#698a8b" d="M16 60l21-19 15 14 22-8 10-7 20 19v6H16Z" />
+      <path fill="#182c3c" d="M14 64l37-35 25 28 12-9 18 17a46 46 0 0 1-92-1Z" />
+      <path fill="#fff4da" d="M34 49l17-20 15 18-11-5-2 7-6-6Z" />
+      <path stroke="#fff4da" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"
+        fill="none" d="M45 65l-12 10 12 9m30-19 12 10-12 9" />
+      <path stroke="#ff7955" strokeWidth="5" strokeLinecap="round" d="M65 61 55 89" />
+    </svg>
+  );
+}
+
 // Coordinates and angles are local to the SVG so the trail scales with the type.
 export function Flight() {
   return (

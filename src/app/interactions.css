@@ -93,6 +93,21 @@ body:not(:has(#home)) .arrival,
 .focus-ring.snap {
   background: #ff72590a;
 }
+.focus-ring.seen.play-demo {
+  width: 54px;
+  height: 54px;
+  background: var(--ink);
+  border: 2px solid #fff4db;
+  box-shadow: 0 4px 12px #15253238;
+  opacity: 1;
+}
+.focus-ring.play-demo::before {
+  content: "";
+  position: absolute;
+  inset: 31% 30% 31% 37%;
+  background: #fff4db;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
 @media (prefers-reduced-motion: reduce) {
   .arrival,
   .focus-ring {

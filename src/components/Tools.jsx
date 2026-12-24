@@ -1,5 +1,6 @@
 "use client";
 import { STACKS } from "@/data/skills";
+import { Branch, Lettering } from "./Ink";
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
@@ -191,7 +192,7 @@ export default function Tools({ solo }) {
   );
   return (
     <section id="skills" className="block-section" ref={root}>
-      <Title>My stack</Title>
+      <Title><Lettering>My stack</Lettering><Branch layer={layer} /></Title>
       <div className="cameo" style={{ "--layer": layer }} aria-hidden="true">
         <Image src="/journey/point.webp" alt="" width={510} height={500} unoptimized />
       </div>

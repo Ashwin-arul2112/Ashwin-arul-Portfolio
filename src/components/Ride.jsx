@@ -1,7 +1,9 @@
 "use client";
-import Image from "next/image";
+import Motorcycle from "./Motorcycle";
+import NightRide from "./NightRide";
 import { useEffect, useRef } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { Gauge } from "lucide-react";
 
 // Positions measured on the artwork, as percentages of the body picture.
 const ART = {
@@ -17,30 +19,6 @@ const smooth = (a, b, v) => {
   return t * t * (3 - 2 * t);
 };
 
-function Wheel({ side }) {
-  return (
-    <span className={"wheel wheel-" + side}>
-      <Image
-        src={`/ride/bike-${side}.webp`}
-        width={256}
-        height={256}
-        alt=""
-        unoptimized
-        draggable={false}
-      />
-      <Image
-        className="spin"
-        src={`/ride/bike-${side}-blur.webp`}
-        width={256}
-        height={256}
-        alt=""
-        unoptimized
-        draggable={false}
-      />
-    </span>
-  );
-}
-
 function puffSprite() {
   const c = document.createElement("canvas");
   c.width = c.height = 64;
@@ -54,8 +32,9 @@ function puffSprite() {
   return c;
 }
 
-export default function Ride() {
+export default function Ride({ controls = false }) {
   const root = useRef(null);
+  const throttle = useRef(null);
   const bikeRef = useRef(null);
   const still = useReducedMotion();
 
@@ -81,23 +60,24 @@ export default function Ride() {
 
     let W = 0, H = 0, bw = 0, bh = 0, dpr = 1;
     function measure() {
+      const progress = W ? (s.x + bw) / (W + bw) : 0;
       dpr = Math.min(2, devicePixelRatio || 1);
       W = track.clientWidth;
       H = track.clientHeight;
       bw = bike.offsetWidth;
       bh = bike.offsetHeight;
+      s.x = progress * (W + bw) - bw;
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
     }
-    measure();
 
     // Motion state
     const s = {
-      x: -bw * 1.4,
+      x: 0,
       v: 0,
       acc: 0,
       phase: "wait",
-      wait: 0.5,
+      wait: 0.1,
       boost: 0,
       scroll: 0,
       lastY: scrollY,
@@ -113,8 +93,13 @@ export default function Ride() {
       glow: 0,
     };
     const parts = [];
+    measure();
 
     function rev() {
+      throttle.current?.querySelector("svg").animate(
+        [{ transform: "rotate(-20deg)" }, { transform: "rotate(35deg)" }, { transform: "rotate(0)" }],
+        { duration: 480, easing: "ease-out" },
+      );
       s.boost = Math.min(s.boost + bw * 1.9, bw * 2.6);
       s.hold = 0.55;
       s.liftV += 26;
@@ -198,10 +183,10 @@ export default function Ride() {
       const dx = s.v * dt;
       s.x += dx;
 
-      if (s.phase === "ride" && s.x > W + bw * 0.6) {
+      if (s.phase === "ride" && s.x > W + 4) {
         s.phase = "wait";
-        s.wait = 1.4;
-        s.x = -bw * 1.5;
+        s.wait = 0.18;
+        s.x = -bw;
         s.v = 0;
       } else if (s.phase === "wait" && (s.wait -= dt) <= 0) {
         s.phase = "ride";
@@ -338,6 +323,8 @@ export default function Ride() {
     };
     document.addEventListener("visibilitychange", onVisible);
     bike.addEventListener("click", rev);
+    const control = throttle.current;
+    control?.addEventListener("click", rev);
     const top = footer?.querySelector('a[href$="#home"]');
     top?.addEventListener("click", rev);
 
@@ -347,6 +334,7 @@ export default function Ride() {
       resize.disconnect();
       document.removeEventListener("visibilitychange", onVisible);
       bike.removeEventListener("click", rev);
+      control?.removeEventListener("click", rev);
       top?.removeEventListener("click", rev);
       bike.classList.remove("live");
       for (const el of [bike, frame, body, shadow, beam, ...wheels.flatMap(w => [w.el, w.spin])]) {
@@ -357,34 +345,31 @@ export default function Ride() {
   }, [still]);
 
   return (
+    <>
     <div className="ride" ref={root}>
       <canvas aria-hidden="true" />
       <button
         ref={bikeRef}
         type="button"
         className="bike"
+        tabIndex={controls ? -1 : 0}
         disabled={still}
         aria-label={still ? "Ashwin on his Royal Enfield Classic 350" : "Rev the Royal Enfield Classic 350"}
       >
-        <span className="bike-shadow" aria-hidden="true" />
-        <span className="bike-pool" aria-hidden="true" />
-        <span className="bike-frame" aria-hidden="true">
-          <span className="bike-beam" />
-          <Wheel side="rear" />
-          <Wheel side="front" />
-          <span className="bike-body">
-            <Image
-              src="/ride/classic-350.webp"
-              width={768}
-              height={547}
-              alt=""
-              unoptimized
-              draggable={false}
-            />
-          </span>
-        </span>
+        <Motorcycle />
         <span className="bike-tip">Tap to rev</span>
       </button>
     </div>
+    {controls && (
+      <div className="ride-controls">
+        {!still && (
+          <button className="throttle" ref={throttle} type="button">
+            <Gauge size={21} /> Rev the bike
+          </button>
+        )}
+        <NightRide />
+      </div>
+    )}
+    </>
   );
 }

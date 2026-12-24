@@ -48,10 +48,44 @@ const flows = {
     ],
   ],
 };
+function ResponsivePreview({ title, lead }) {
+  const [mobile, setMobile] = useState(false);
+  return (
+    <div className="system">
+      <div className="view-switch" role="group" aria-label={title + " preview"}>
+        <button aria-pressed={!mobile} onClick={() => setMobile(false)}>
+          <Monitor size={18} /> Desktop
+        </button>
+        <button aria-pressed={mobile} onClick={() => setMobile(true)}>
+          <Smartphone size={18} /> Mobile
+        </button>
+      </div>
+      <div className="product responsive-preview" data-mobile={mobile}>
+        <Image
+          src="/project/movr.webp"
+          width={1350}
+          height={900}
+          alt={mobile ? "" : title + " desktop homepage"}
+          preload={lead}
+          unoptimized
+        />
+        <Image
+          src="/project/movr-mobile.webp"
+          width={390}
+          height={844}
+          alt={mobile ? title + " mobile homepage" : ""}
+          unoptimized
+        />
+      </div>
+    </div>
+  );
+}
+
 export default function SystemView({ image, title, lead }) {
   const [inside, inspect] = useState(false);
   const [step, select] = useState(0);
   const steps = flows[image];
+  if (image === "movr") return <ResponsivePreview title={title} lead={lead} />;
   return (
     <div className="system">
       <div className="view-switch" role="group" aria-label={title + " view"}>

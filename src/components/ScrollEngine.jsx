@@ -85,8 +85,11 @@ export default function ScrollEngine() {
           .from(curve, { strokeDashoffset: 1, duration: 0.8 })
           .from(arrow, { strokeDashoffset: 1, duration: 0.2 });
       });
-      gsap.utils.toArray(".block-section > :is(h1,h2)").forEach((title) => {
-        gsap.from(title, {
+      gsap.utils.toArray(".block-section > :is(h1,h2), .company :is(h1,h2), #about :is(h1,h2)").forEach((title) => {
+        const words = title.querySelectorAll(".ink-word");
+        gsap.from(words.length ? words : title, {
+          stagger: 0.07,
+          clearProps: "clipPath,transform",
           clipPath: "inset(0 0 100% 0)",
           y: 36,
           duration: 0.95,
@@ -94,6 +97,23 @@ export default function ScrollEngine() {
           scrollTrigger: { trigger: title, start: "top 96%", once: true },
         });
       });
+      const laptop = document.querySelector(".loq");
+      if (laptop) {
+        gsap.timeline({
+          scrollTrigger: { trigger: laptop, start: "top 82%", once: true },
+          defaults: { clearProps: "transform,opacity" },
+        })
+          .from(".loq-art", { xPercent: -16, rotation: -10, opacity: 0, duration: .85, ease: "power3.out" })
+          .from(".loq-heart", { scale: 0, rotation: -36, duration: .56, ease: "back.out(2.5)" }, .48);
+      }
+      const branch = document.querySelector(".git-sketch");
+      if (branch) {
+        gsap.from(branch.firstElementChild, {
+          strokeDasharray: 1, strokeDashoffset: 1, duration: 1,
+          ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset",
+          scrollTrigger: { trigger: branch, start: "top 92%", once: true },
+        });
+      }
       // Keep each project's layout stable while its contents enter the viewport.
       document.querySelectorAll(".featured .case").forEach((card) => {
         gsap.timeline({

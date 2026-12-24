@@ -1,21 +1,26 @@
 "use client";
-import { useState } from "react";
-import { Copy as Icon } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, Copy as Icon } from "lucide-react";
 import { site } from "@/lib/site";
 export default function Copy() {
-  const [message, set] = useState("Copy email");
+  const [message, set] = useState("");
+  useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => set(""), 2400);
+    return () => clearTimeout(timer);
+  }, [message]);
   async function copy() {
     try {
       await navigator.clipboard.writeText(site.email);
       set("Copied!");
     } catch {
-      set("Select the address to copy it");
+      set("Copy blocked by browser");
     }
   }
   return (
-    <button onClick={copy} aria-live="polite">
-      <Icon size={20} />
-      {message}
+    <button className="copy-mail" onClick={copy} title="Copy email" aria-label="Copy email">
+      {message === "Copied!" ? <Check size={20} /> : <Icon size={20} />}
+      <span role="status">{message}</span>
     </button>
   );
 }

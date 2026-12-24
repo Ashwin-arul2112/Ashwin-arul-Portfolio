@@ -1,3 +1,63 @@
+.stack-sketch {
+  display: inline-block;
+  width: .68em;
+  vertical-align: .1em;
+  margin-left: .17em;
+  rotate: 10deg;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .headline:hover .stack-sketch path { transition: translate .35s ease; }
+  .headline:hover .stack-sketch path:first-child { translate: 0 10px; }
+  .headline:hover .stack-sketch path:nth-child(2) { translate: 0 5px; }
+}
+@media (max-width: 760px) {
+  .stack-sketch { width: .54em; }
+}
+.ink-word {
+  display: inline-block;
+}
+.git-sketch {
+  display: inline-block;
+  width: 2.15em;
+  vertical-align: middle;
+  margin-left: .42em;
+  rotate: -6deg;
+}
+.git-sketch circle {
+  fill: var(--paper);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.git-sketch circle[data-active="true"] {
+  fill: var(--red);
+  scale: 1.25;
+}
+.code-patch {
+  position: absolute;
+  width: 29%;
+  right: -8%;
+  bottom: -6%;
+  rotate: 12deg;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 4px #1c253336);
+}
+@media (max-width: 760px) {
+  #skills > :is(h1,h2) { position: relative; }
+  .git-sketch {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 6px);
+    width: 2em;
+    margin: 0;
+  }
+  .code-patch { right: -3%; bottom: -3%; width: 25%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .git-sketch circle { transition: fill .3s, scale .4s cubic-bezier(.2,1.7,.4,1); }
+  .code-patch { transition: rotate .6s cubic-bezier(.2,1.6,.3,1); }
+  .portrait:is(:hover,:focus-within) .code-patch { rotate: -9deg; }
+}
 .headline em {
   position: relative;
 }

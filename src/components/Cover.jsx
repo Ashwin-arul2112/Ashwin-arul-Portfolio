@@ -121,7 +121,14 @@ export default function Cover() {
           <h1 className="headline">
             <b className="sr-only">Ashwin Arul, </b>
             <span>
-              <strong>Full Stack</strong>
+                <strong>Full Stack<svg className="stack-sketch" aria-hidden="true"
+                  viewBox="0 0 80 72" fill="none" stroke="currentColor"
+                  strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 43 39 59 69 43" />
+                  <path d="M9 31 39 47 69 31" />
+                  <path fill="#facc87" d="M8 19 39 5 70 19 39 35Z" />
+                  <path stroke="#b73021" d="M29 20h19m-6-5 6 5-6 5" />
+                </svg></strong>
             </span>{" "}
             <span>
               <strong>

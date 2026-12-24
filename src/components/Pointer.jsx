@@ -45,6 +45,8 @@ export default function Pointer() {
               panel.style.setProperty("--shine", u * 100 + "%");
             }
           }
+          const demo = e.target.closest(".cards .project-art");
+          el.classList.toggle("play-demo", !!demo);
           const target =
             item?.offsetWidth < 330 && item.offsetHeight < 95 ? item : null;
           if (!el.classList.contains("seen")) {
@@ -54,8 +56,8 @@ export default function Pointer() {
           if (current !== target) {
             current = target;
             el.classList.toggle("snap", !!target);
-            el.style.width = target ? target.offsetWidth + 14 + "px" : "30px";
-            el.style.height = target ? target.offsetHeight + 12 + "px" : "30px";
+            el.style.width = target ? target.offsetWidth + 14 + "px" : "";
+            el.style.height = target ? target.offsetHeight + 12 + "px" : "";
           }
           const box = target?.getBoundingClientRect();
           x(box ? box.left + box.width / 2 : e.clientX);

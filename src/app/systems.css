@@ -171,6 +171,40 @@
   width: 100%;
   animation: open-product 0.55s cubic-bezier(0.22, 0.8, 0.25, 1);
 }
+.responsive-preview {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: #28120e;
+}
+.responsive-preview img {
+  display: block;
+  animation: none;
+}
+.responsive-preview img:last-child {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 94%;
+  width: auto;
+  border-radius: 9% / 4%;
+  box-shadow: 0 0 0 2px #bdafa8, 0 12px 30px #0009;
+  opacity: 0;
+  transform: translateY(12%) scale(.88);
+}
+.responsive-preview[data-mobile="true"] img:first-child {
+  transform: scale(1.12);
+  filter: blur(9px);
+  opacity: .45;
+}
+.responsive-preview[data-mobile="true"] img:last-child {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .responsive-preview img {
+    transition: transform .55s cubic-bezier(.2,.8,.2,1), opacity .32s, filter .4s;
+  }
+}
 @keyframes open-product {
   from {
     scale: 1.09;

@@ -2,7 +2,7 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, X } from "lucide-react";
 import ProjectArt from "./ProjectArt";
-import { Sketch } from "./Ink";
+import { Lettering, Sketch } from "./Ink";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { projects } from "@/data/projects";
@@ -18,7 +18,7 @@ export default function Playground({ solo }) {
   const Title = solo ? "h1" : "h2";
   return (
     <section id="projects" className="block-section">
-      <Title>{solo ? "Interactive projects" : "Three college projects"}</Title>
+      <Title><Lettering>{solo ? "Interactive projects" : "Three college projects"}</Lettering></Title>
       <div className="cameo" aria-hidden="true">
         <Sketch kind="loop" />
         <Image src="/journey/rocks.webp" alt="" width={510} height={557} unoptimized />

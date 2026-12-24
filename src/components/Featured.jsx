@@ -1,7 +1,15 @@
 import SystemView from "./SystemView";
 import { ArrowUpRight } from "lucide-react";
-import { AREAS } from "@/data/work";
+import { AREAS, MOVR } from "@/data/work";
+import LogoCredit from "./LogoCredit";
 const highlights = [
+  {
+    project: MOVR,
+    image: "movr",
+    title: MOVR.name,
+    description: MOVR.text,
+    stack: MOVR.tech,
+  },
   {
     project: AREAS[0].projects.find(
       (p) => p.name === "SR Naidu Realty: website",
@@ -26,11 +34,12 @@ export default function Featured({ solo }) {
   return (
     <div className="featured">
       {highlights.map(({ project, image, title, description, stack }, i) => (
-        <div className="case" key={title}>
+        <div className="case" data-project={image} key={title}>
           <SystemView image={image} title={title} lead={solo && i === 0} />
           <div className="case-copy">
             <Title>{title}</Title>
             <p>{description}</p>
+            <LogoCredit designer={project.logoDesigner} />
             <ul>
               {stack.map((t) => (
                 <li key={t}>{t}</li>
