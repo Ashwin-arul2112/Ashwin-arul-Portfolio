@@ -1,0 +1,108 @@
+.headline em {
+  position: relative;
+}
+.flight {
+  position: absolute;
+  width: 1.88em;
+  bottom: .18em;
+  left: calc(100% + .14em);
+  pointer-events: none;
+  overflow: visible;
+}
+.flight .route, .ink path {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flight .route { stroke-width: 2.8; }
+.flight .plane {
+  stroke: #772817;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.ink {
+  pointer-events: none;
+  position: relative;
+  flex-shrink: 0;
+  color: var(--red);
+}
+.ink svg { width: 100%; overflow: visible; }
+.ink path { stroke-dasharray: 1; stroke-width: 4; }
+.ink path + path { stroke-width: 5; }
+.scene-paper { position: absolute; inset: 0; }
+.beat:focus { outline: none; }
+.beat .next-year {
+  display: block;
+  position: relative;
+  border-radius: 40%;
+  transition: translate .38s cubic-bezier(.2,.8,.2,1);
+  width: clamp(110px, 10vw, 176px);
+  margin: 18px 0 -36px 2%;
+}
+.next-year:is(:hover, :focus-visible) { translate: 0 7px; }
+.next-year:focus-visible path { stroke-dashoffset: 0 !important; }
+.next-year:has(.bend) { margin-left: 12%; }
+.cameo .loop {
+  position: absolute;
+  right: 28%;
+  width: 12%;
+  bottom: 12px;
+}
+.company .swoop {
+  width: min(14vw, 240px);
+  align-self: end;
+  margin: 0 0 -2% -2%;
+}
+@media (max-width: 1100px) {
+  .company .swoop { flex-shrink: 1; }
+  .cameo .loop { right: 26%; }
+}
+@media (max-width: 900px), (max-height: 619px) {
+  .beat .next-year { width: 90px; margin: 12px 0 -48px 11%; }
+  .next-year:has(.bend) { margin-left: 32%; }
+}
+@media (max-width: 900px) {
+  .beat { scroll-margin-top: min(calc(69vw + 32px), 418px, 51svh); }
+}
+@media (max-width: 760px) {
+  .company .swoop, .cameo .loop { display: none; }
+  .flight { width: 1.32em; left: calc(100% + .09em); bottom: .24em; }
+}
+@media (max-width: 520px) {
+  .flight { width: 1.06em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .headline span:last-child { overflow: visible; }
+  .beat .next-year { width: 90px; margin: 12px 0 -40px 10%; }
+  .next-year:is(:hover, :focus-visible) { translate: none; }
+}
+
+/* The demo expands from the card that opened it, including keyboard activation. */
+@media (prefers-reduced-motion: no-preference) {
+  #projects dialog {
+    opacity: 0;
+    transform: translate(var(--from-x, 0), var(--from-y, 0)) scale(.65);
+    transition: opacity .22s, transform .32s cubic-bezier(.4,0,.7,.2),
+                display .32s allow-discrete, overlay .32s allow-discrete;
+  }
+  #projects dialog[open] {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    transition: opacity .26s, transform .58s cubic-bezier(.18,.92,.22,1);
+  }
+  #projects dialog::backdrop {
+    opacity: 0;
+    transition: opacity .28s, display .32s allow-discrete, overlay .32s allow-discrete;
+  }
+  #projects dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    #projects dialog[open] {
+      opacity: 0;
+      transform: translate(var(--from-x, 0), var(--from-y, 0)) scale(.65);
+    }
+    #projects dialog[open]::backdrop { opacity: 0; }
+  }
+}

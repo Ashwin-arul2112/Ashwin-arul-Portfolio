@@ -16,13 +16,13 @@ export function roomMetadata(id, title, description) {
       siteName: site.name,
       title: full,
       description,
-      images: ["/opengraph-image.png"],
+      images: ["/portfolio-share.jpg"],
     },
     twitter: {
       card: "summary_large_image",
       title: full,
       description,
-      images: ["/opengraph-image.png"],
+      images: ["/portfolio-share.jpg"],
     },
   };
 }

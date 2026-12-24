@@ -1,7 +1,6 @@
 # Portfolio
 
-My personal portfolio: a hacker-terminal site drawn in ASCII, built with Next.js (App Router), Tailwind CSS,
-GSAP and Matter.js.
+My personal portfolio, built with Next.js (App Router), Tailwind CSS, GSAP, Lenis and Framer Motion.
 
 ## Development
 
@@ -15,30 +14,17 @@ npm run build   # production build
 npm run start   # serve the production build
 ```
 
-## How it works
-
-The site is a walk through six rooms (Home, About, Education, Skills, Projects,
-Contact) with 14 stops in total. Every room is a real page. Next and Back, the
-arrow keys, the mouse wheel and sideways swipes all move one stop.
-
-The switch at the top changes the whole site between simple and tech words.
-
 ## Structure
 
-- `src/app` – one folder per room, the shared layout and global styles
-- `src/lib/journey.js` – the rooms, their order and number of steps
-- `src/lib/step.js` – the current step, kept in the address (`/about#2`)
-- `src/lib/words.js` – the simple / tech switch
-- `src/components/Say.jsx` – one text in both versions: `<Say simple="…" tech="…" />`
-- `src/components/Experience.jsx` – boot terminal and the wipe between rooms
-- `src/components/TopBar.jsx`, `Dock.jsx` – the bars that are always on screen
-- `src/components/Room.jsx` – the frame every room shares
-- `src/components/AskMe.jsx` – questions and answers on the home page
-- `src/components/Terminal.jsx` – the command line that replaces it in tech words
-- `src/components/MorphArt.jsx`, `src/data/art.js` – the house and the staircase
-- `src/components/SkillPit.jsx` – the skills you can throw around
-- `src/components/demos` – the small working demos in Projects
-- `src/data/projects.js` – project list
-- `src/lib/ascii.js`, `src/lib/portrait.js` – generated character art
-- `src/fonts` – JetBrains Mono (SIL Open Font License)
-- `public` – images, icons and resume
+- `src/app` – one folder per page, the shared layout, styles, sitemap and robots
+- `src/components/Portfolio.jsx` – every page: the home page in full, or one chapter plus Contact
+- `src/components/Cover.jsx` – the opening scene
+- `src/components/LifeStory.jsx` – the illustrated story and the figure that drops from the header
+- `src/components/Playground.jsx`, `demos/` – the three college projects you can try
+- `src/components/Featured.jsx`, `WorkIndex.jsx` – InkDabba products and the work list
+- `src/components/Tools.jsx` – skills
+- `src/components/Ride.jsx` – the motorbike that rides along the footer
+- `src/components/ScrollEngine.jsx` – smooth scrolling and scroll animations
+- `src/data` – projects, work, skills and education
+- `src/lib/site.js`, `journey.js`, `metadata.js` – site details, page list and page metadata
+- `public` – illustrations, icons, logos and resume

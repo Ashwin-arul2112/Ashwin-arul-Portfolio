@@ -1,6 +1,5 @@
 /**
- * Colours are CSS variables (see globals.css) so the terminal's `theme`
- * command can swap the phosphor. tailwind.config.js reads this file.
+ * Colours are CSS variables (see portfolio.css). tailwind.config.js reads this file.
  *   accent – glowing text and lines      fill – solid blocks under white text
  */
 const channel = (name) => `rgb(var(--${name}) / <alpha-value>)`;

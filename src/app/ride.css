@@ -1,0 +1,81 @@
+#contact footer {
+  --bike-width: clamp(156px, 19vw, 320px);
+  position: relative;
+  margin-top: calc(var(--bike-width) * .88 + 24px);
+}
+.ride {
+  position: absolute;
+  inset: auto -4vw 100%;
+  height: calc(var(--bike-width) * .88);
+  background: linear-gradient(transparent 72%, #08182988);
+  pointer-events: none;
+}
+.ride canvas, .bike-frame, .bike-body, .ride img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ride .bike {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: var(--bike-width);
+  aspect-ratio: 1536 / 1094;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+.bike.live {
+  left: 0;
+  transform: translateX(-150%);
+  cursor: pointer;
+  will-change: transform;
+}
+.bike-frame { transform-origin: 21.81% 99.8%; }
+.bike-shadow, .bike-pool, .bike-beam, .bike .wheel {
+  position: absolute;
+}
+.bike-shadow {
+  inset: 97% 0 -3%;
+  background: radial-gradient(ellipse, #020913 25%, transparent 72%);
+}
+.bike-pool {
+  inset: 97% -75% -3% 90%;
+  background: radial-gradient(ellipse, #ffdb9366, transparent 70%);
+}
+.bike-beam {
+  left: 80%;
+  top: 18%;
+  width: 112%;
+  height: 70%;
+  background: linear-gradient(105deg, #ffdc96aa, transparent 80%);
+  clip-path: polygon(0 32%, 100% 0, 100% 100%, 0 43%);
+  opacity: .5;
+}
+.bike .wheel { aspect-ratio: 1; bottom: .2%; }
+.bike .wheel-rear { left: 8.72%; width: 26.18%; }
+.bike .wheel-front { left: 73.17%; width: 25.92%; }
+.bike .spin { opacity: 0; }
+.bike-tip {
+  position: absolute;
+  left: 55%;
+  top: 4%;
+  white-space: nowrap;
+  font-size: 15px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 5px 12px;
+  border-radius: 20px;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.bike.live:is(:hover, :focus-visible) .bike-tip { opacity: 1; }
+@media (max-width: 760px) {
+  .ride { inset-inline: -12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ride .bike { cursor: default; }
+}

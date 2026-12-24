@@ -7,7 +7,6 @@ const config = {
     extend: {
       colors,
       fontFamily: {
-        mono: ["var(--font-mono)", "Consolas", "Menlo", "monospace"],
         tamil: ["var(--font-tamil)", "Nirmala UI", "Noto Sans Tamil", "sans-serif"],
       },
     },

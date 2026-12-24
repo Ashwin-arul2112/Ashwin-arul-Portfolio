@@ -1,26 +1,21 @@
-import { Noto_Sans_Tamil } from "next/font/google";
-import localFont from "next/font/local";
-import Dock from "@/components/Dock";
-import Experience from "@/components/Experience";
-import TopBar from "@/components/TopBar";
+import Arrival from "@/components/Arrival";
+import Pointer from "@/components/Pointer";
+import ScrollEngine from "@/components/ScrollEngine";
+import "lenis/dist/lenis.css";
+import Header from "@/components/Header";
 import { site } from "@/lib/site";
-import "./globals.css";
+import "@fontsource-variable/dm-sans";
+import "@fontsource/noto-sans-tamil/tamil-500.css";
+import "./portfolio.css";
+import "./landscape.css";
+import "./systems.css";
+import "./story.css";
+import "./interactions.css";
+import "./ride.css";
+import "./ink.css";
+import "./glass.css";
+import "./corner.css";
 
-// JetBrains Mono, with the box-drawing characters the ASCII headings need.
-const mono = localFont({
-  src: "../fonts/JetBrainsMono.woff2",
-  weight: "100 800",
-  variable: "--font-mono",
-});
-// Only used by the letter-tracing demo, so it is not preloaded.
-const tamil = Noto_Sans_Tamil({
-  subsets: ["tamil"],
-  variable: "--font-tamil",
-  preload: false,
-});
-
-// Icons and the share image come from the files next to this one:
-// favicon.ico, icon.svg, apple-icon.png and opengraph-image.png.
 export const metadata = {
   metadataBase: new URL(site.url),
   title: site.title,
@@ -36,11 +31,13 @@ export const metadata = {
     siteName: site.name,
     title: site.title,
     description: site.description,
+    images: ["/portfolio-share.jpg"],
   },
   twitter: {
     card: "summary_large_image",
     title: site.title,
     description: site.description,
+    images: ["/portfolio-share.jpg"],
   },
   robots: {
     index: true,
@@ -49,19 +46,16 @@ export const metadata = {
   },
 };
 
-export const viewport = { themeColor: "#0b0707" };
-
+export const viewport = { themeColor: "#faf9f6" };
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${mono.variable} ${tamil.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth">
       <body>
-        <Experience>
-          <TopBar />
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
-          <Dock />
-        </Experience>
+        <Arrival />
+        <Pointer />
+        <Header />
+        <ScrollEngine />
+        <main id="main">{children}</main>
       </body>
     </html>
   );

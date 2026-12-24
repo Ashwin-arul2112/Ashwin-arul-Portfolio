@@ -16,14 +16,15 @@ export default function StructuredData() {
       name: site.name,
       url: home,
       image: new URL("/Ashwin-arul.jpg", site.url).href,
-      jobTitle: "Frontend and Full-Stack Developer",
+      jobTitle: "Full Stack Software Developer",
+      worksFor: { "@type": "Organization", name: "InkDabba" },
       email: `mailto:${site.email}`,
       sameAs: [site.github, site.linkedin],
       alumniOf: [
         { "@type": "CollegeOrUniversity", name: "College of Engineering, Guindy, Anna University" },
         { "@type": "CollegeOrUniversity", name: "Muthayammal Polytechnic College" },
       ],
-      knowsAbout: ["React", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Python", "MongoDB", "MySQL", "Google Cloud"],
+      knowsAbout: ["React", "Next.js", "TypeScript", "JavaScript", "React Native", "Node.js", "Express", "Python", "PostgreSQL", "Supabase", "MongoDB", "MySQL", "Docker", "Nginx", "Linux", "Google Cloud"],
     },
   };
 
